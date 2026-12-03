@@ -6,6 +6,7 @@ module ni.edu.uam.serviciotecnico {
 
     requires net.sf.jasperreports.core;
     requires net.sf.jasperreports.pdf;
+    requires net.sf.jasperreports.jdt;
 
     opens ni.edu.uam.serviciotecnico to javafx.fxml;
     opens ni.edu.uam.serviciotecnico.controller to javafx.fxml;
