@@ -1,0 +1,142 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="ReporteGeneralOrdenes" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="NoDataSection" columnWidth="782" leftMargin="30" rightMargin="30" topMargin="24" bottomMargin="24" uuid="90eefbe4-d9ff-4bb3-bed7-74b5c0d1d09d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="ServicioTecnico"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Base" default="true" forecolor="#263A49" fontName="SansSerif"/>
+	<style name="Fila" mode="Opaque" forecolor="#263A49" backcolor="#FFFFFF">
+		<conditionalStyle backcolor="#F0F4F8">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 1]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[SELECT o.id_orden, c.nombre AS cliente, o.fecha_orden, o.tipo_servicio, o.costo, o.estado
+FROM servicios.ordenes_servicio o
+INNER JOIN servicios.clientes c ON c.id_cliente = o.id_cliente
+ORDER BY o.fecha_orden, o.id_orden]]></query>
+	<field name="id_orden" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_orden"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_orden"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ordenes_servicio"/>
+	</field>
+	<field name="cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="clientes"/>
+	</field>
+	<field name="fecha_orden" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_orden"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_orden"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ordenes_servicio"/>
+	</field>
+	<field name="tipo_servicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_servicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_servicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ordenes_servicio"/>
+	</field>
+	<field name="costo" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="costo"/>
+		<property name="com.jaspersoft.studio.field.label" value="costo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ordenes_servicio"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ordenes_servicio"/>
+	</field>
+	<variable name="SUMA_COSTOS" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{costo}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<title height="82">
+		<element kind="rectangle" uuid="90309a68-d7a0-4bf6-868b-88e3e5a67d41" x="0" y="0" width="782" height="55" backcolor="#E7ECF4" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="96b26882-9dd5-498c-b264-14bc6ace80d4" x="0" y="6" width="782" height="27" fontSize="19.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[REPORTE GENERAL DE ÓRDENES]]></text>
+		</element>
+		<element kind="staticText" uuid="bec0dec7-ca7a-4360-80e8-c8bc2183b8a5" x="0" y="33" width="782" height="22" fontSize="12.0" bold="false" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Servicio técnico]]></text>
+		</element>
+	</title>
+	<columnHeader height="30">
+		<element kind="rectangle" uuid="9d056714-4c6d-4b27-8540-782f667580e7" x="0" y="0" width="782" height="30" backcolor="#345064" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="922d85b0-89f0-46b7-a5f2-8e4cf7e9863c" x="4" y="0" width="37" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="3e6a53d0-baf9-495e-b21a-ea28f55890bb" x="49" y="0" width="152" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Cliente]]></text>
+		</element>
+		<element kind="staticText" uuid="75cc5283-66c3-4c90-8af4-465a552ac0c9" x="209" y="0" width="87" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Fecha]]></text>
+		</element>
+		<element kind="staticText" uuid="d92c888d-f9fa-4fa3-8d6b-1bfe74d6a5e5" x="304" y="0" width="252" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Servicio]]></text>
+		</element>
+		<element kind="staticText" uuid="dab0953c-507e-4596-a4a1-ad05084e9eea" x="564" y="0" width="97" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Costo]]></text>
+		</element>
+		<element kind="staticText" uuid="cbe2e383-e419-43bc-a789-b946de3215f8" x="669" y="0" width="109" height="30" forecolor="#FFFFFF" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Estado]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Prevent">
+			<element kind="textField" uuid="f245ed3d-c7ff-46e2-acac-8060cd2926b6" x="0" y="0" width="45" height="25" fontSize="10.0" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{id_orden}]]></expression>
+			</element>
+			<element kind="textField" uuid="a17a7071-5b14-46aa-b932-91224668a974" x="45" y="0" width="160" height="25" fontSize="10.0" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{cliente}]]></expression>
+			</element>
+			<element kind="textField" uuid="b985b0e0-f3cd-4885-bbb4-9ee53cfec381" x="205" y="0" width="95" height="25" fontSize="10.0" pattern="dd/MM/yyyy" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{fecha_orden}]]></expression>
+			</element>
+			<element kind="textField" uuid="c3874b94-92ab-463d-84a8-554c9fe77c9e" x="300" y="0" width="260" height="25" fontSize="10.0" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{tipo_servicio}]]></expression>
+			</element>
+			<element kind="textField" uuid="8301afa9-93ab-4411-aa8a-85a9bfc2e53d" x="560" y="0" width="105" height="25" fontSize="10.0" pattern="#,##0.00" bold="false" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{costo}]]></expression>
+			</element>
+			<element kind="textField" uuid="5ed88891-6bd0-424d-a263-9e69db8dc42a" x="665" y="0" width="117" height="25" fontSize="10.0" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle" style="Fila">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="33">
+		<element kind="textField" uuid="62a9f041-4c24-4e23-9a41-a561b56e72a5" x="0" y="0" width="782" height="30" fontSize="10.0" bold="false" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary height="50" splitType="Prevent">
+		<element kind="rectangle" uuid="9c89f71f-39bd-4d80-818e-3518c534551c" x="0" y="3" width="782" height="1" backcolor="#345064" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="dadc478d-4d7c-4f07-b3dc-86afba21edf7" x="450" y="8" width="190" height="20" fontSize="12.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Total de órdenes:]]></text>
+		</element>
+		<element kind="textField" uuid="7d62d38b-b415-4817-97e5-66f0d6205655" x="640" y="8" width="142" height="20" fontSize="12.0" bold="true" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$V{REPORT_COUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="c2194740-f906-4b09-a790-0fd7bae91c0c" x="450" y="28" width="190" height="20" fontSize="12.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Suma de costos:]]></text>
+		</element>
+		<element kind="textField" uuid="2b553a75-801a-4c7a-9834-beb806ae868b" x="640" y="28" width="142" height="20" fontSize="12.0" pattern="#,##0.00" bold="true" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$V{SUMA_COSTOS}]]></expression>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+	<noData height="109">
+		<element kind="rectangle" uuid="ed6e85d2-454c-4f0f-ae84-4c647d06d224" x="0" y="0" width="782" height="50" backcolor="#E7ECF4" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="ec2132c0-8694-4986-b973-570f0cafcf76" x="0" y="8" width="782" height="42" fontSize="19.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[REPORTE GENERAL DE ÓRDENES]]></text>
+		</element>
+		<element kind="staticText" uuid="ccc444ee-52c0-47dc-a1d7-0d107f1ca14d" x="0" y="70" width="782" height="25" fontSize="13.0" bold="false" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[No se encontraron órdenes de servicio.]]></text>
+		</element>
+	</noData>
+</jasperReport>

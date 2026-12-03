@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane prefHeight="498.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ni.edu.uam.serviciotecnico.controller.ReporteController">
+
+
+    <children>
+
+        <!-- Encabezado principal -->
+        <AnchorPane prefHeight="120.0" style="-fx-background-color: #345266;                            -fx-border-color: #AFC5D5;                            -fx-border-width: 0 0 4 0;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <children>
+
+                <Label alignment="CENTER" style="-fx-font-size: 12px;                               -fx-font-weight: bold;                               -fx-text-fill: #C5D8E5;" text="GESTIÓN DE ÓRDENES" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="16.0" />
+
+                <Label alignment="CENTER" style="-fx-font-size: 30px;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="Reportes de servicio técnico" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0" />
+
+                <Label alignment="CENTER" style="-fx-font-size: 14px;                               -fx-text-fill: #D2E0EA;" text="Consulta y generación de reportes" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="79.0" />
+
+            </children>
+
+        </AnchorPane>
+
+        <!-- Reporte general -->
+        <AnchorPane prefHeight="155.0" style="-fx-background-color: white;                            -fx-background-radius: 10;                            -fx-border-color: #D5DEE5;                            -fx-border-radius: 10;                            -fx-effect: dropshadow(gaussian,                            rgba(0,0,0,0.05), 10, 0, 0, 2);" AnchorPane.leftAnchor="35.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="145.0">
+
+            <children>
+
+                <AnchorPane layoutX="25.0" layoutY="20.0" prefHeight="46.0" prefWidth="46.0" style="-fx-background-color: #E4ECF2;                                    -fx-background-radius: 8;">
+
+                    <children>
+                        <SVGPath content="M6 2 H15 L21 8 V22 H6 Z M15 2 V8 H21 M9 12 H18 M9 16 H18" fill="TRANSPARENT" layoutX="15.0" layoutY="12.0" stroke="#345266" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="1.7" />
+                    </children>
+
+                </AnchorPane>
+
+                <Label layoutX="85.0" layoutY="18.0" style="-fx-font-size: 19px;                               -fx-font-weight: bold;                               -fx-text-fill: #294457;" text="Reporte general de órdenes de servicio" />
+
+                <Label layoutX="85.0" layoutY="47.0" style="-fx-font-size: 13px;                               -fx-text-fill: #64748B;" text="Consultá todas las órdenes registradas en el sistema." />
+
+                <Button fx:id="btnReporteGeneral" onAction="#generarReporteGeneral" prefHeight="44.0" style="-fx-background-color: #345266;                                -fx-text-fill: white;                                -fx-font-size: 15px;                                -fx-font-weight: bold;                                -fx-background-radius: 6;                                -fx-cursor: hand;" text="Generar reporte general" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="88.0" />
+
+            </children>
+
+        </AnchorPane>
+
+        <!-- Reporte por cliente -->
+        <AnchorPane prefHeight="220.0" style="-fx-background-color: white;                            -fx-background-radius: 10;                            -fx-border-color: #D5DEE5;                            -fx-border-radius: 10;                            -fx-effect: dropshadow(gaussian,                            rgba(0,0,0,0.05), 10, 0, 0, 2);" AnchorPane.leftAnchor="35.0" AnchorPane.rightAnchor="35.0" AnchorPane.topAnchor="320.0">
+
+            <children>
+
+                <AnchorPane layoutX="25.0" layoutY="20.0" prefHeight="46.0" prefWidth="46.0" style="-fx-background-color: #E4ECF2;                                    -fx-background-radius: 8;">
+
+                    <children>
+                        <SVGPath content="M12 2 A5 5 0 1 1 12 12 A5 5 0 1 1 12 2 M3 23 V20 Q3 15 9 15 H15 Q21 15 21 20 V23" fill="TRANSPARENT" layoutX="14.0" layoutY="11.0" stroke="#345266" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="1.7" />
+                    </children>
+
+                </AnchorPane>
+
+                <Label layoutX="85.0" layoutY="18.0" style="-fx-font-size: 19px;                               -fx-font-weight: bold;                               -fx-text-fill: #294457;" text="Reporte de órdenes de servicio por cliente" />
+
+                <Label layoutX="85.0" layoutY="47.0" style="-fx-font-size: 13px;                               -fx-text-fill: #64748B;" text="Consultá las órdenes de un cliente específico." />
+
+                <Label layoutX="25.0" layoutY="82.0" style="-fx-font-size: 14px;                               -fx-font-weight: bold;                               -fx-text-fill: #334155;" text="ID del cliente" />
+
+                <TextField fx:id="txtIdCliente" prefHeight="40.0" promptText="Ingrese el ID del cliente" style="-fx-background-color: #F8FAFC;                                   -fx-background-radius: 6;                                   -fx-border-color: #B6C4CF;                                   -fx-border-radius: 6;                                   -fx-font-size: 14px;                                   -fx-text-fill: #334155;                                   -fx-prompt-text-fill: #94A3B8;                                   -fx-padding: 8 12 8 12;" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="108.0" />
+
+                <Button fx:id="btnReporteCliente" onAction="#generarReporteCliente" prefHeight="44.0" style="-fx-background-color: #345266;                                -fx-text-fill: white;                                -fx-font-size: 15px;                                -fx-font-weight: bold;                                -fx-background-radius: 6;                                -fx-cursor: hand;" text="Generar reporte por cliente" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="162.0" />
+
+            </children>
+
+        </AnchorPane>
+
+        <!-- Pie de ventana -->
+        <Label alignment="CENTER" layoutY="555.0" style="-fx-font-size: 12px;                       -fx-text-fill: #64748B;" text="Sistema de gestión de servicio técnico" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="555.0" />
+
+    </children>
+</AnchorPane>
